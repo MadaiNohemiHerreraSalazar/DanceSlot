@@ -83,11 +83,9 @@ async function inicializar() {
   const colunas = await all('PRAGMA table_info(agendamentos)');
   // Confere a condição antes de executar o trecho seguinte.
   if (colunas.length > 0 && !colunas.some((c) => c.name === 'sala_id')) {
-    // Espera a operação assíncrona terminar antes de continuar.
     await run('ALTER TABLE agendamentos RENAME TO agendamentos_antigos');
   }
 
-  // Espera a operação assíncrona terminar antes de continuar.
   await run(`
     CREATE TABLE IF NOT EXISTS agendamentos (
       id INTEGER PRIMARY KEY AUTOINCREMENT,

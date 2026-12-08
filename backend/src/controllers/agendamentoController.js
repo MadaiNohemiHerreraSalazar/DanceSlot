@@ -1,7 +1,5 @@
 // Controller: recebe as requisições HTTP e orquestra a resposta
-// Importa o módulo agendamentoModel para usar as funções definidas nele.
 const AgendamentoModel = require('../models/agendamentoModel');
-// Importa o módulo salaModel para usar as funções definidas nele.
 const SalaModel = require('../models/salaModel');
 
 // Define o padrão aceito para uma data no formato AAAA-MM-DD.
@@ -12,11 +10,8 @@ const hora = (dataHora) => `${Number(dataHora.slice(11, 13))}h`;
 
 // Monta uma mensagem explicando qual reserva ocupa o horário.
 function mensagemConflito(conflito) {
-  // Devolve o valor calculado para quem chamou a função.
   return (
-    // Define o texto que será usado nesta resposta ou configuração.
     `${conflito.sala_nome} já está reservada das ${hora(conflito.data_hora_inicio)} ` +
-    // Define o texto que será usado nesta resposta ou configuração.
     `às ${hora(conflito.data_hora_fim)} por ${conflito.professor_nome}. Escolha outro horário ou outra sala.`
   );
 }
@@ -26,15 +21,12 @@ function mensagemConflito(conflito) {
 function extrairDados(body) {
   // Usa um objeto vazio quando a requisição não envia um corpo.
   const b = body || {};
-  // Devolve o valor calculado para quem chamou a função.
   return {
     // Define o campo titulo, usado para guardar nome da aula ou do ensaio.
     titulo: b.titulo,
     // Converte o id da sala para número quando ele chega como texto.
     sala_id: typeof b.sala_id === 'string' && b.sala_id.trim() !== '' ? Number(b.sala_id) : b.sala_id,
-    // Define o campo data_hora_inicio, usado para guardar início da reserva.
     data_hora_inicio: b.data_hora_inicio,
-    // Define o campo data_hora_fim, usado para guardar término da reserva.
     data_hora_fim: b.data_hora_fim,
   };
 }

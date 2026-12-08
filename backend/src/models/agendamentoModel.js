@@ -1,11 +1,8 @@
 // Regras de negócio das reservas e acesso ao banco
-// Extrai do objeto somente os campos necessários para esta etapa.
 const { run, get, all } = require('../config/database');
 
 // A companhia funciona todos os dias, das 6h às 23h
-// Define a constante ABERTURA, usada como regra do sistema.
 const ABERTURA = 6;
-// Define a constante FECHAMENTO, usada como regra do sistema.
 const FECHAMENTO = 23;
 
 // Define o padrão aceito para data e hora cheia.
@@ -14,20 +11,15 @@ const FORMATO_DATA_HORA = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):00$/;
 // Garante que números menores que 10 sejam escritos com dois dígitos.
 const pad = (n) => String(n).padStart(2, '0');
 
-// Início da hora atual no formato 'YYYY-MM-DDTHH:00' (horário do servidor)
 // Define a função horaAtual, que concentra esta parte da lógica.
 function horaAtual() {
-  // Guarda a data usada no cálculo.
   const d = new Date();
-  // Monta e devolve o texto com os valores calculados acima.
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:00`;
 }
 
 // Confere se o dia, mês e ano formam uma data real.
 function dataValida(ano, mes, dia) {
-  // Guarda a data usada no cálculo.
   const d = new Date(ano, mes - 1, dia);
-  // Devolve o valor calculado para quem chamou a função.
   return d.getFullYear() === ano && d.getMonth() === mes - 1 && d.getDate() === dia;
 }
 
@@ -51,9 +43,7 @@ const SQL_CONFLITO = `
 
 // Agrupa os métodos de AgendamentoModel em uma mesma classe.
 class AgendamentoModel {
-  // Confere os campos e as regras de horário antes de salvar.
   static validar(dados) {
-    // Reúne as mensagens dos campos que não passaram na validação.
     const erros = [];
     // Extrai do objeto somente os campos necessários para esta etapa.
     const { titulo, sala_id, data_hora_inicio: inicio, data_hora_fim: fim } = dados || {};
